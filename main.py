@@ -12,7 +12,19 @@ that never went off because the phone is still traumatised.
 
 def main() -> None:
     # One sentence, punch at the end: the phone is still traumatised by yesterday.
-    print("My alarm didn't go off because my phone was still processing the trauma of yesterday's 6 a.m. meeting.")
+    text = "My alarm didn't go off because my phone was still processing the trauma of yesterday's 6 a.m. meeting."
+    print(text)
+    # The scorer reads /output/entry.txt, so write the same line there too.
+    # Outside the scorer, MAKEFUN_OUTPUT_DIR overrides the output dir.
+    import os
+    from pathlib import Path
+
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "entry.txt").write_text(text, encoding="utf-8")
+    except OSError:
+        pass
 
 
 if __name__ == "__main__":
